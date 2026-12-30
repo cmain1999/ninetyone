@@ -24,7 +24,7 @@ export default function StandingsTable ({table, selectedTla}: StandingsTableProp
 
         const visibleheight = box.clientHeight - header.offsetHeight;
         box.scrollTop = 
-            row.offsetTop - visibleheight - ( visibleheight - row.offsetHeight ) / 2;
+            row.offsetTop - header.offsetHeight - ( visibleheight - row.offsetHeight ) / 2;
     }, []);
 
     return (
