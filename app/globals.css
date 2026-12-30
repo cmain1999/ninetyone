@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
 @theme inline {
   --color-background: #16181c;
   --color-card: #212429;
@@ -20,4 +25,12 @@ body {
   color: var(--color-foreground);
 }
 
+@utility scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted) transparent;
+}
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+}
 

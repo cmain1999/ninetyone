@@ -3,9 +3,9 @@ type CardProps = {
     className?: string;
 }; 
 
-export default function card({ children, className }: CardProps) {
+export default function Card({ children, className }: CardProps) {
     return (
-        <div className={`rounded-xl bg-card p- ${className}`}>
+        <div className={`rounded-xl bg-card p-4 ${className}`}>
             {children}
         </div>
     );

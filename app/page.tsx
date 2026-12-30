@@ -1,4 +1,5 @@
 import Card from "@/components/ui/Card";
+import StandingsCard from "@/components/team/StandingsCard";
 
 export default function Home() {
   return (
@@ -11,11 +12,10 @@ export default function Home() {
 
       {/* Middle column */}
       <div className="order-first flex flex-col gap-4 xl:order-none xl:col-span-2">
-        <Card className="flex min-h-80 flex-col justify-end bg-linear-to-b from-accent/40 to-card">
+        <Card className="flex min-h-110 flex-col justify-end bg-linear-to-b from-accent/40 to-card">
           <h1 className="text-3xl font-semibold">Arsenal</h1>
         </Card>
-        <Card className="min-h-56">Match highlights</Card>
-        <Card className="min-h-80">League Standings</Card>
+        <StandingsCard />
       </div>
 
       {/* Right column */}
