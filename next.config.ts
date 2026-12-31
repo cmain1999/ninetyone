@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+    images: {
+    remotePatterns: [new URL("https://crests.football-data.org/**")],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

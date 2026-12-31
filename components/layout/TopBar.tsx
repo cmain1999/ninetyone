@@ -1,14 +1,18 @@
-export default function TopBar() {
+import { Suspense } from "react";
+import TeamSelect from "@/components/layout/TeamSelect";
+import { getStandings } from "@/lib/football";
+
+export default async function TopBar() {
+  const table = await getStandings("PL");
+  const teams = table
+    .map((row) => ({ tla: row.team.tla, name: row.team.shortName }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-4 border-b border-border bg-raised px-4 sm:gap-6 sm:px-6 lg:px-8">
-        <div className="flex gap-3">
-            <div className= "m1-auto flex gap-3">
-                <div className= "rounded-lg bg-raised px-4 py-2">Season 2025/2026</div>
-                <div className= "hidden rounded-lg bg-raised px-4 py-2 text-muted md:block">
-                    Search teams...
-                </div>
-            </div>
-        </div>
+      <Suspense fallback={null}>
+        <TeamSelect teams={teams} />
+      </Suspense>
     </header>
-    );
+  );
 }
